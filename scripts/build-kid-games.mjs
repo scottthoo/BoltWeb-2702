@@ -1,7 +1,8 @@
 /*
  * Builds the kids' games into public/kid-game/<slug>/, which the site serves at
- * bolt-interactive.com/kid-game/<slug>/. The hub that lists them is
- * public/kid-game/index.html (hand-written, not generated).
+ * bolt-interactive.com/kid-game/<slug>/. The hub that lists them is the shelf
+ * page kid-game/index.html, built by Vite; its games are listed in
+ * src/kid-game/games.js, so add a new game there too (with thumbs/<slug>.jpg).
  *
  *   npm run kid-games                    # every game
  *   npm run kid-games -- times-strike    # only the named slugs
@@ -102,4 +103,4 @@ for (const game of GAMES.filter((g) => !wanted.length || wanted.includes(g.slug)
   if (!existsSync(join(dest, "index.html"))) throw new Error(`${game.slug}: no index.html in ${dest}`);
 }
 
-console.log(`\nDone. Games are in ${relative(SITE, OUT)}/; the hub is ${relative(SITE, join(OUT, "index.html"))}.`);
+console.log(`\nDone. Games are in ${relative(SITE, OUT)}/; the hub lists them from src/kid-game/games.js.`);

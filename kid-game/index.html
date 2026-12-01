@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kid Games | Bolt Interactive</title>
+    <meta
+      name="description"
+      content="<!-- render:count --> free browser games that turn the ABCs, number bonds, adding, taking away and times tables into play. No sign-up, no ads. Made by Bolt Interactive in Kuala Lumpur."
+    />
+    <meta name="theme-color" content="#f2c3cf" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://bolt-interactive.com/kid-game/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bolt-interactive.com/kid-game/" />
+    <meta property="og:title" content="Kid Games | Bolt Interactive" />
+    <meta property="og:description" content="<!-- render:count --> free browser games that make learning feel like play. No sign-up, no ads." />
+    <meta property="og:image" content="https://bolt-interactive.com/kid-game/thumbs/make-ten-adventure.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Choose the 3D shelf before first paint, so the static catalog never flashes.
+      try {
+        var probe = document.createElement("canvas").getContext("webgl2");
+        if (probe) {
+          document.documentElement.classList.add("gl");
+          var lose = probe.getExtension("WEBGL_lose_context");
+          if (lose) lose.loseContext();
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" src="/src/kid-game/main.js"></script>
+  </head>
+  <body>
+    <!--
+      The shelf: a fixed three.js scene with the chosen game's name, actions and
+      index laid over it. The books themselves are drawn in src/kid-game/shelf/.
+    -->
+    <main class="experience" id="experience">
+      <canvas id="scene" aria-hidden="true"></canvas>
+
+      <header class="masthead">
+        <div class="identity">
+          <h1 class="identity__name">Kid Games</h1>
+          <p class="identity__line">Little games for learning by playing</p>
+        </div>
+        <div class="masthead__index">
+          <a class="brand" href="/" aria-label="Bolt Interactive home">
+            <svg viewBox="0 0 448 512" aria-hidden="true">
+              <path d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288H175.5L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7H272.5L349.4 44.6z" />
+            </svg>
+            Bolt Interactive
+          </a>
+          <span>Free · No sign-up · No ads</span>
+        </div>
+      </header>
+
+      <div class="pointer-label" id="pointer-label" aria-hidden="true">
+        <span id="pointer-no">No. 01</span>
+        <strong id="pointer-title">Make Ten Adventure</strong>
+      </div>
+
+      <section class="browse" id="browse" aria-label="Choose a game">
+        <div class="selection">
+          <span class="counter" id="counter">01 / <!-- render:total --></span>
+          <div class="selection__copy">
+            <h2 class="selection__title" id="selection-title">Make Ten Adventure</h2>
+            <p class="selection__note">
+              <span class="selection__ages" id="selection-ages">Ages 4 to 6</span>
+              <span id="selection-note">Fill the ten-frames to solve sums like 8 + 3.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="round-button" id="previous" type="button" aria-label="Previous game">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 3.5-4.5 4.5 4.5 4.5" /></svg>
+          </button>
+          <button class="pill" id="inspect" type="button">Open</button>
+          <a class="pill pill--solid" id="play" href="/kid-game/make-ten-adventure/">
+            Play
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.2 6z" /></svg>
+          </a>
+          <button class="round-button" id="next" type="button" aria-label="Next game">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3.5 4.5 4.5-4.5 4.5" /></svg>
+          </button>
+        </div>
+
+        <nav class="index-nav" aria-label="All games">
+          <div class="markers" id="markers"></div>
+          <p class="microcopy">
+            <span class="for-pointer">Scroll · arrows · click a book</span>
+            <span class="for-touch">Swipe · tap a book</span>
+          </p>
+        </nav>
+      </section>
+
+      <aside class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true" inert>
+        <button class="close-button" id="close-detail" type="button" aria-label="Put the book back on the shelf">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
+        </button>
+        <p class="eyebrow" id="detail-eyebrow">No. 01 · Ages 4 to 6</p>
+        <h2 class="detail__title" id="detail-title">Make Ten Adventure</h2>
+        <p class="detail__sub" id="detail-sub" lang="zh"></p>
+        <p class="detail__deck" id="detail-deck"></p>
+        <dl class="meta-list">
+          <div>
+            <dt>You will practise</dt>
+            <dd id="detail-learns"></dd>
+          </div>
+          <div>
+            <dt>Play with</dt>
+            <dd id="detail-controls"></dd>
+          </div>
+        </dl>
+        <a class="play-button" id="detail-play" href="/kid-game/make-ten-adventure/">
+          <span id="detail-play-label">Play Make Ten Adventure</span>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.6v8.8L10.2 6z" /></svg>
+        </a>
+        <div class="page-navigation" role="group" aria-label="Turn the pages">
+          <button class="round-button" id="previous-page" type="button" aria-label="Previous page" disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 3.5-4.5 4.5 4.5 4.5" /></svg>
+          </button>
+          <p class="page-status">
+            <strong id="page-label">Cover</strong>
+            <span id="page-counter">Tap the book to open it</span>
+          </p>
+          <button class="round-button" id="next-page" type="button" aria-label="Next page">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3.5 4.5 4.5-4.5 4.5" /></svg>
+          </button>
+        </div>
+        <p class="microcopy detail__hint">
+          <span class="for-pointer">Click a page to turn it · drag to tilt · esc to go back</span>
+          <span class="for-touch">Tap a page to turn it · drag to tilt</span>
+        </p>
+      </aside>
+
+      <div class="sr-only" id="live-region" aria-live="polite"></div>
+
+      <div class="loading" id="loading" aria-hidden="true">
+        <div class="loading__books"><i></i><i></i><i></i><i></i></div>
+        <p>Putting the books on the shelf</p>
+      </div>
+    </main>
+
+    <!-- Without WebGL (or JavaScript) the page is this catalog: the same games, as cards. -->
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <header class="catalog__bar">
+        <a class="brand" href="/" aria-label="Bolt Interactive home">
+          <svg viewBox="0 0 448 512" aria-hidden="true">
+            <path d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288H175.5L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7H272.5L349.4 44.6z" />
+          </svg>
+          Bolt Interactive
+        </a>
+        <span>Free · No sign-up · No ads</span>
+      </header>
+      <div class="catalog__intro">
+        <p class="catalog__kicker">Kid Games</p>
+        <h1 id="catalog-title">Little games that make learning feel like play.</h1>
+        <p class="catalog__lead">
+          <!-- render:count --> browser games for young learners, from the ABCs and making ten to times tables. Pick one,
+          tap play, and learn by playing.
+        </p>
+      </div>
+      <ul class="catalog__grid" aria-label="Games"><!-- render:catalog -->
+      </ul>
+      <footer class="catalog__foot">
+        <p>Made in Kuala Lumpur by <a href="/">Bolt Interactive</a>.</p>
+        <p>Nothing to install, nothing to sign up for.</p>
+      </footer>
+    </section>
+  </body>
+</html>
