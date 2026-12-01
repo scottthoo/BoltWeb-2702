@@ -1,31 +1,18 @@
 /** @type {import('tailwindcss').Config} */
+// Tailwind only styles the React pages in app.html (legal pages and the
+// TapShot microsite). The homepage has its own stylesheet, src/home/theme.css,
+// and these tokens mirror it.
 export default {
-  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./app.html", "./src/**/*.{jsx,tsx}", "./src/main.jsx"],
   theme: {
     extend: {
       colors: {
-        // Warm editorial palette. Text pairings are checked for WCAG AA:
-        // ink-muted and clay both clear 4.5:1 on sand-100 and paper.
-        paper: "#FAF6EE",
-        sand: {
-          50: "#FCF9F3",
-          100: "#F4EDE0",
-          200: "#EBE1CF",
-          300: "#DDCFB7",
-          400: "#C9B798",
-          500: "#A99472",
-        },
-        ink: {
-          DEFAULT: "#1F1A14",
-          soft: "#4A4136",
-          muted: "#6B6052",
-        },
-        clay: {
-          DEFAULT: "#A6481F",
-          dark: "#8A3A17",
-          light: "#E08A5E",
-        },
-        espresso: "#211B15",
+        w1: "#e6e6e6",
+        w2: "#c4c4c4",
+        g1: "#7a7a7a",
+        g2: "#2e2e2e",
+        line: "rgba(230, 230, 230, 0.09)",
+        signal: "#ff4d00",
       },
       fontFamily: {
         sans: [
@@ -38,7 +25,8 @@ export default {
           "Arial",
           "sans-serif",
         ],
-        display: ["Fraunces", "ui-serif", "Georgia", "serif"],
+        geist: ['"Geist Variable"', "Geist", "system-ui", "-apple-system", "Helvetica Neue", "Arial", "sans-serif"],
+        mono: ['"Geist Mono Variable"', '"Geist Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
     },
   },

@@ -2,17 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#F4EDE0" />
     <title>Bolt Interactive | Executive AI Strategy</title>
     <meta
       name="description"
       content="Bolt Interactive partners with CEOs, founders and COOs to design and implement AI systems that reduce operational friction and accelerate execution. Based in Kuala Lumpur."
     />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://bolt-interactive.com/" />
     <meta property="og:title" content="Bolt Interactive | Executive AI Strategy" />
@@ -20,15 +16,301 @@
       property="og:description"
       content="AI systems that accelerate executive decision-making. Strategy, architecture and implementation for the C-suite."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap"
-    />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Machine-readable index" />
+    <script type="module" src="/src/home/main.js"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <a class="skip" href="#top">Skip to content</a>
+
+    <!-- The lobby: a fixed three.js stage the page scrolls up over. -->
+    <div id="stage">
+      <canvas id="gl" aria-label="The Bolt lobby in Kuala Lumpur, after hours: an espresso bar, a voxel bolt on a plinth and a wall of screens, one per initiative." role="img"></canvas>
+      <div id="loader" aria-hidden="true"><span>loading bolt</span></div>
+      <div id="stage-fallback" aria-hidden="true">
+        <span class="wordmark">bolt<i>.</i></span>
+        <span class="fb-line">AI systems that accelerate executive decision-making.</span>
+      </div>
+      <p id="hint" aria-live="polite"></p>
+      <div id="cap" hidden aria-live="polite">
+        <span class="idx"></span>
+        <span class="ttl"></span>
+        <span class="desc"></span>
+        <span class="cap-actions">
+          <a class="key metal cap-go" href="#coffee"></a>
+          <span class="cap-nav">
+            <button class="key metal cap-prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.4 4.5 7 10l5.4 5.5" /></svg></button>
+            <button class="key metal cap-next" type="button" aria-label="Next screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.6 4.5 13 10l-5.4 5.5" /></svg></button>
+          </span>
+          <button class="key metal cap-close" type="button">[esc] back</button>
+        </span>
+      </div>
+    </div>
+
+    <nav id="topnav" class="f-nav" aria-label="Main">
+      <div class="bar">
+        <i class="bar-ex" aria-hidden="true"></i>
+        <i class="bar-frame" aria-hidden="true"></i>
+        <i class="bar-glint" aria-hidden="true"></i>
+        <i class="cnr tl" aria-hidden="true"></i><i class="cnr tr" aria-hidden="true"></i><i class="cnr bl" aria-hidden="true"></i><i class="cnr br" aria-hidden="true"></i>
+        <a class="logo" href="#top" aria-label="Bolt Interactive, back to the top"><span class="wordmark">bolt<i>.</i></span></a>
+        <div class="center">
+          <a class="blink" href="#top" data-nav="top">Home</a>
+          <a class="blink" href="#initiatives" data-nav="initiatives">Initiatives</a>
+          <a class="blink" href="#framework" data-nav="framework">Framework</a>
+          <a class="blink" href="#impact" data-nav="impact">Impact</a>
+        </div>
+        <div class="right">
+          <button class="term key metal" id="term" type="button" aria-pressed="false" title="Open the machine-readable view">
+            <span class="led" aria-hidden="true"></span><span class="prompt">agent@bolt</span><span class="txt">online</span><span class="cur" aria-hidden="true"></span>
+          </button>
+          <a class="key metal coffee-key" href="#coffee" title="Grab a coffee with Scott">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8h10v3.6A4.4 4.4 0 0 1 9.1 16H7.9a4.4 4.4 0 0 1-4.4-4.4V8Zm10 1.2h1.1a1.9 1.9 0 0 1 0 3.8h-1.6M6.5 2.8c.7.7.7 1.6 0 2.4m3-2.4c.7.7.7 1.6 0 2.4" /></svg>
+            <span>Coffee</span>
+          </a>
+          <button class="key metal icon burger" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" /></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="menu" id="menu" hidden>
+      <div class="menu-word" aria-hidden="true">bolt.</div>
+      <div class="menu-grain" aria-hidden="true"></div>
+      <div class="menu-vig" aria-hidden="true"></div>
+      <button class="menu-close key metal" type="button" aria-label="Close the menu"><span class="wordmark">bolt<i>.</i></span><span class="x">[esc]</span></button>
+      <div class="menu-tilt">
+        <nav class="menu-card" aria-label="Full menu">
+          <i class="menu-glare" aria-hidden="true"></i>
+          <p class="menu-tag">Index &middot; bolt-interactive.com</p>
+          <div class="menu-nav">
+            <a href="#top"><span>01</span>Home</a>
+            <a href="#initiatives"><span>02</span>Initiatives</a>
+            <a href="#framework"><span>03</span>Framework</a>
+            <a href="#impact"><span>04</span>Impact</a>
+            <a href="#coffee"><span>05</span>Coffee</a>
+            <a href="#after-hours"><span>06</span>After hours</a>
+          </div>
+          <div class="menu-foot">
+            <p><b>scott@bolt-interactive.com</b></p>
+            <p>Kuala Lumpur &amp; video &middot; open late</p>
+            <p>LLP0019699-LGN</p>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <div id="layout">
+      <div class="vrules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <main>
+        <!-- Hero copy -->
+        <section class="grid hero" id="top" aria-labelledby="hero-title">
+          <svg class="ill ill-cup" viewBox="0 0 220 220" aria-hidden="true" data-speed="0.22">
+            <defs>
+              <pattern id="hatch-a" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v5" stroke="#e6e6e6" stroke-width="1" /></pattern>
+              <pattern id="hatch-b" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><path d="M0 0v4" stroke="#e6e6e6" stroke-width=".8" /></pattern>
+            </defs>
+            <g fill="none" stroke="#e6e6e6" stroke-width="1.4" stroke-linecap="round">
+              <path d="M86 38c-10 10 10 18 0 30M110 30c-12 12 12 22 0 36M134 38c-10 10 10 18 0 30" opacity=".7" />
+              <ellipse cx="110" cy="168" rx="86" ry="20" />
+              <ellipse cx="110" cy="166" rx="62" ry="12" />
+              <path d="M54 92h112l-10 56c-3 14-20 22-46 22s-43-8-46-22Z" />
+              <ellipse cx="110" cy="92" rx="56" ry="11" />
+              <path d="M164 104c22-6 30 8 24 20-5 10-18 14-30 13" />
+            </g>
+            <path d="M58 100h104l-8 46c-3 12-18 19-44 19s-41-7-44-19Z" fill="url(#hatch-a)" opacity=".55" />
+            <path d="M120 100h42l-8 46c-2 9-11 15-24 17Z" fill="url(#hatch-b)" opacity=".8" />
+            <ellipse cx="110" cy="175" rx="70" ry="9" fill="url(#hatch-b)" opacity=".5" />
+          </svg>
+          <svg class="ill ill-king" viewBox="0 0 160 240" aria-hidden="true" data-speed="-0.14">
+            <defs>
+              <pattern id="hatch-c" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v4" stroke="#e6e6e6" stroke-width=".9" /></pattern>
+            </defs>
+            <g fill="none" stroke="#e6e6e6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M80 12v22M70 22h20" />
+              <path d="M56 52c0-12 48-12 48 0l-8 20H64Z" />
+              <path d="M62 72h36l8 12H54Z" />
+              <path d="M60 84h40l-6 78H66Z" />
+              <path d="M52 162h56l10 22H42Z" />
+              <path d="M34 184h92v14H34Z" />
+              <ellipse cx="80" cy="212" rx="64" ry="10" />
+            </g>
+            <path d="M82 84h18l-6 78H84Z" fill="url(#hatch-c)" opacity=".8" />
+            <path d="M84 162h24l10 22H86Z" fill="url(#hatch-c)" opacity=".8" />
+            <path d="M80 184h46v14H80Z" fill="url(#hatch-c)" opacity=".6" />
+          </svg>
+          <div class="eyebrow"><span>Bolt &middot; executive AI partner</span><hr class="rule" data-line /><span>Kuala Lumpur</span></div>
+          <article>
+            <div class="framed"><!-- render:corners --><h1 class="f-h0" id="hero-title" data-ps>AI systems that accelerate executive decision-making.</h1></div>
+            <div class="framed lede"><!-- render:corners --><p class="f-h4" data-ps>We partner with CEOs, founders and COOs to design and implement AI architectures that reduce operational friction and increase execution speed across the organization.</p></div>
+            <div class="cta-row">
+              <span class="ember">
+                <a class="ember-key" href="#coffee">
+                  <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61 39l35 11-35 11-11 35-11-35L4 50l35-11Z" /></svg>
+                  <span class="lbl">Grab a coffee with Scott</span>
+                  <span class="sub">No forms</span>
+                </a>
+                <span class="ember-glow" aria-hidden="true"></span>
+                <span class="ember-bloom" aria-hidden="true"></span>
+              </span>
+              <a class="go f-p" href="#framework"><span class="actionable">See how we work</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m11.1 14.3 4.3-4.3-4.3-4.3H13l4.3 4.3-4.3 4.3h-1.9ZM2.5 10.8V9.2h13.8v1.6H2.5Z" /></svg></a>
+            </div>
+            <p class="fine">Pick a brew, tap send &middot; it lands on Scott&rsquo;s WhatsApp.</p>
+          </article>
+        </section>
+
+        <!-- Readings -->
+        <section class="grid readings" aria-labelledby="readings-title">
+          <div class="framed label"><!-- render:corners --><h2 class="f-h3" id="readings-title" data-ps>Field readings</h2></div>
+          <hr class="rule" data-line />
+          <div class="cells"><!-- render:readings --></div>
+        </section>
+
+        <!-- Initiatives -->
+        <section class="grid caps" id="initiatives" aria-labelledby="initiatives-title">
+          <div class="framed label"><!-- render:corners --><h2 class="f-h3" id="initiatives-title" data-ps>Strategic initiatives</h2></div>
+          <hr class="rule topline" data-line />
+          <div class="big f-h1 framed"><!-- render:corners -->
+            <p data-ps>AI transformation for the C-suite.</p>
+            <p class="dim" data-ps>Beyond simple automation: AI strategies that reshape how your organization creates value.</p>
+          </div>
+          <div class="cap-grid"><!-- render:initiatives --></div>
+        </section>
+
+        <!-- Framework -->
+        <section class="grid steps" id="framework" aria-labelledby="framework-title">
+          <div class="framed label"><!-- render:corners --><h2 class="f-h3" id="framework-title" data-ps>Implementation framework</h2></div>
+          <hr class="rule topline" data-line />
+          <div class="head">
+            <div class="framed"><!-- render:corners --><p class="f-h1" data-ps>From vision to operational reality.</p></div>
+            <div class="framed sub"><!-- render:corners --><p class="f-h4" data-ps>Our methodology makes sure AI initiatives deliver tangible business outcomes without disrupting your core operations.</p></div>
+          </div>
+          <ol class="pipeline"><!-- render:steps --></ol>
+        </section>
+
+        <!-- Outcomes -->
+        <section class="grid outcomes" id="impact" aria-labelledby="impact-title">
+          <hr class="rule topline" data-line />
+          <div class="head">
+            <div class="framed"><!-- render:corners --><h2 class="f-h1" id="impact-title" data-ps>Outcomes that matter to the board.</h2></div>
+            <div class="framed sub"><!-- render:corners --><p class="f-h4" data-ps>We measure our success by the tangible business value we create. Here is the impact of our recent strategic implementations.</p></div>
+          </div>
+          <div class="masonry"><!-- render:outcomes --></div>
+        </section>
+
+        <hr class="rule grid-rule" data-line />
+
+        <!-- Coffee: the conversion. Visitors order a coffee instead of filling in a form. -->
+        <section class="grid coffee" id="coffee" aria-labelledby="coffee-title">
+          <svg class="ill ill-phone" viewBox="0 0 220 170" aria-hidden="true" data-speed="0.14">
+            <defs>
+              <pattern id="hatch-d" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0v4" stroke="#e6e6e6" stroke-width=".9" /></pattern>
+            </defs>
+            <g fill="none" stroke="#e6e6e6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M30 70c0-26 34-40 80-40s80 14 80 40l-14 8c-6 3-14 0-16-6l-4-12c-12-6-28-8-46-8s-34 2-46 8l-4 12c-2 6-10 9-16 6Z" />
+              <path d="M56 84h108l20 64H36Z" />
+              <circle cx="110" cy="116" r="22" />
+              <circle cx="110" cy="116" r="8" />
+              <path d="M110 94v-4M126 100l3-3M132 116h4M94 100l-3-3M88 116h-4" />
+            </g>
+            <path d="M110 84h54l20 64h-74Z" fill="url(#hatch-d)" opacity=".7" />
+          </svg>
+          <div class="box framed"><!-- render:corners -->
+            <div class="lines with-diagonal-lines" aria-hidden="true"></div>
+            <h2 class="f-h3 box-label" id="coffee-title" data-ps>Coffee</h2>
+            <p class="lead f-h1" data-ps>Every good partnership starts over coffee.</p>
+            <p class="box-sub f-h4" data-ps>Pick a brew and tell us how you take it. Your order lands on Scott&rsquo;s WhatsApp already written, so there is no form and no awkward first message. In Kuala Lumpur we meet at a caf&eacute;; anywhere else, over video.</p>
+
+            <form class="order" id="order" aria-label="Order a coffee with Scott">
+              <fieldset class="brews">
+                <legend class="console-tag">The house menu &middot; Bolt coffee bar</legend>
+                <!-- render:brews -->
+              </fieldset>
+
+              <div class="slip framed"><!-- render:corners -->
+                <p class="console-tag"><span>Order slip</span><span>for Scott</span></p>
+                <div class="slip-brew" aria-live="polite">
+                  <span class="qty">1 &times;</span>
+                  <span class="slip-name">Espresso</span>
+                  <span class="slip-stage">First chat</span>
+                </div>
+                <fieldset class="choice">
+                  <legend>How do you take it?</legend>
+                  <div class="segs"><!-- render:settings --></div>
+                </fieldset>
+                <fieldset class="choice">
+                  <legend>When?</legend>
+                  <div class="segs three"><!-- render:timings --></div>
+                </fieldset>
+                <div class="msg">
+                  <p class="msg-label">Your message</p>
+                  <p class="msg-body"><span class="ps1">&gt;</span> <output id="order-message"></output><span class="caret" aria-hidden="true"></span></p>
+                </div>
+                <span class="ember wide">
+                  <a class="ember-key" id="order-send" href="https://wa.me/601115497865" target="_blank" rel="noopener noreferrer">
+                    <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 61 39l35 11-35 11-11 35-11-35L4 50l35-11Z" /></svg>
+                    <span class="lbl">Send my order<span class="long"> to Scott</span></span>
+                    <span class="sub">WhatsApp</span>
+                  </a>
+                  <span class="ember-glow" aria-hidden="true"></span>
+                  <span class="ember-bloom" aria-hidden="true"></span>
+                </span>
+                <p class="fine">Opens WhatsApp with this message, ready to tweak before you send.</p>
+              </div>
+            </form>
+
+            <div class="mail f-h1"><a href="mailto:scott@bolt-interactive.com"><span class="actionable">scott@bolt-interactive.com</span></a></div>
+            <p class="alt f-p">Not a WhatsApp person? Write, or call <a class="actionable" href="tel:+601115497865">+60 11-1549 7865</a>. Headquartered in Kuala Lumpur &middot; BOLT INTERACTIVE PLT (LLP0019699-LGN)</p>
+          </div>
+        </section>
+      </main>
+
+      <footer id="after-hours">
+        <div class="city" aria-hidden="true"><canvas id="city"></canvas><i class="city-grain"></i></div>
+        <div class="grid"><hr class="rule" data-line /></div>
+
+        <div class="grid fcard-wrap">
+          <div class="fcard framed"><!-- render:corners -->
+            <p class="tag">Fig. 02 &middot; made after hours</p>
+            <h3 class="f-h2" data-ps>Small things we build for fun.</h3>
+            <p class="sub f-h4" data-ps>Away from the boardroom: patterns from simple rules, and eight games for small hands. Both are also on the lobby floor, if you know where to look.</p>
+            <div class="lab"><!-- render:lab --></div>
+            <p class="fine">No sign-up. Opens right here.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="mark">
+            <svg viewBox="0 0 1673 149" role="img" aria-label="Bolt Interactive"><text x="0" y="140" textLength="1673" lengthAdjust="spacingAndGlyphs" font-family="Geist Variable, Geist, Arial, sans-serif" font-weight="500" font-size="196" letter-spacing="-6">BOLT INTERACTIVE</text></svg>
+          </div>
+        </div>
+
+        <div class="grid bottom">
+          <div class="links f-h3">
+            <a class="blink" href="#top">Home</a><a class="blink" href="#initiatives">Initiatives</a><a class="blink" href="#framework">Framework</a><a class="blink" href="#impact">Impact</a><a class="blink" href="#coffee">Coffee</a>
+          </div>
+          <div class="social">
+            <a href="https://wa.me/601115497865" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Scott" title="WhatsApp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6a7.4 7.4 0 0 0-6.4 11.1l-1 3.7 3.8-1A7.4 7.4 0 1 0 10 2.6Zm0 1.5a5.9 5.9 0 1 1-3 11l-.3-.2-2 .5.5-2-.2-.3A5.9 5.9 0 0 1 10 4.1Zm-2.6 3c-.2 0-.4 0-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4 1.9.8 2.3.6 2.7.6.4-.1 1.3-.6 1.5-1.1.2-.5.2-1 .1-1.1l-.4-.3-1.4-.7c-.2-.1-.3-.1-.5.1l-.6.8c-.1.2-.2.2-.5.1-.2-.1-1-.4-1.8-1.1a6.8 6.8 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.6c-.2-.4-.3-.3-.5-.3h-.4Z" /></svg></a>
+            <a href="mailto:scott@bolt-interactive.com" aria-label="Email Scott" title="Email"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6Zm-.1 1.6v7.3h13V7.6L10 12.5 3.5 7.6Z" /></svg></a>
+            <a href="tel:+601115497865" aria-label="Call Scott" title="Call"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.6 2.5c.4 0 .7.2.9.6l1.4 3c.2.4.1.8-.2 1.1L6.6 8.4a9.3 9.3 0 0 0 5 5l1.2-1.1c.3-.3.7-.4 1.1-.2l3 1.4c.4.2.6.5.6.9v2.4c0 .6-.5 1.1-1.1 1.1A14.4 14.4 0 0 1 2.4 3.6c0-.6.5-1.1 1.1-1.1h2.1Z" /></svg></a>
+          </div>
+          <p class="copy f-p">&copy; <!-- render:year --> Bolt Interactive PLT &middot; Brewed in Kuala Lumpur</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Machine-readable view: the terminal chip in the header turns the page into a CRT index. -->
+    <div id="machine" hidden>
+      <canvas id="crt" aria-hidden="true"></canvas>
+      <button id="machine-close" class="f-nav" type="button">[esc] close</button>
+      <pre class="sr-only" id="machine-text"></pre>
+    </div>
+
+    <canvas id="ps" aria-hidden="true"></canvas>
+    <canvas id="vhs" aria-hidden="true"></canvas>
   </body>
 </html>

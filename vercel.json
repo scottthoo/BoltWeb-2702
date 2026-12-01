@@ -11,6 +11,11 @@
     { "source": "/owlyay", "destination": "/owlyay/index.html" },
     { "source": "/owlyay/privacy", "destination": "/owlyay/privacy/index.html" },
     { "source": "/owlyay/proposal", "destination": "/owlyay/proposal/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/tapshot", "destination": "/app.html" },
+    { "source": "/support", "destination": "/app.html" },
+    { "source": "/tap-shot-privacy", "destination": "/app.html" },
+    { "source": "/terms", "destination": "/app.html" },
+    { "source": "/number-energy-converter-privacy-policy", "destination": "/app.html" },
+    { "source": "/(.*)", "destination": "/app.html" }
   ]
 }
